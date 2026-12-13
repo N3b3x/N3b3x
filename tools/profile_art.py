@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the banner and the "chip to robot" strip on this profile page.
+"""Draw the banner and the "whole machine" strip on this profile page.
 
 They follow the Kokeb Labs organization pages (kokeb-labs/.github, brand/profile_art.py): the same colours, star
 and mark, in a light and a dark version, so this page and the organization pages look like one family.
@@ -40,13 +40,13 @@ THEMES = {
 NAME = "Nebiyu Tadesse"
 TAGLINE = "I build robots and the embedded systems inside them."
 
-# The strip: the path a project travels through the Kokeb Labs organizations, left to right.
+# The strip: the parts of a machine I work across, left to right.
 STEPS = [
-    ("Drivers", ["Talk to", "the chip"]),
-    ("Boards", ["Carry it on", "open hardware"]),
-    ("Platform", ["Run the device", "and its fleet"]),
-    ("HIL", ["Prove it on", "real hardware"]),
-    ("Robotics", ["Put it", "in motion"]),
+    ("Mechanism", ["Mechanical design", "and CAD"]),
+    ("Electronics", ["Boards, power", "and motor drives"]),
+    ("Firmware", ["Drivers, RTOS", "and motor control"]),
+    ("Simulation", ["Models, training", "and testing"]),
+    ("Robot", ["All of it,", "in motion"]),
 ]
 
 
@@ -118,14 +118,13 @@ def banner(theme_name: str) -> str:
 
 def strip(theme_name: str) -> str:
     t = THEMES[theme_name]
-    w, h = 1280, 430
+    w, h = 1280, 360
     names = ", ".join(s for s, _ in STEPS)
-    label = (f"How a project travels through Kokeb Labs, from a chip to a robot: {names}, "
-             "all built on the standard and shared tools of Kokeb Labs.")
+    label = f"Across the whole machine: {names}."
     out = [svg_open(w, h, label), card(t, w, h)]
-    out.append(starfield(t, w, h, seed=11, count=22, keep_out=(60, 40, 1220, 400)))
+    out.append(starfield(t, w, h, seed=11, count=22, keep_out=(60, 40, 1220, 320)))
     out.append(f'<text x="{w / 2}" y="66" text-anchor="middle" font-family="{FONT}" font-size="20" '
-               f'font-weight="600" fill="{t["accent"]}" letter-spacing="5">FROM A CHIP TO A ROBOT</text>')
+               f'font-weight="600" fill="{t["accent"]}" letter-spacing="5">ACROSS THE WHOLE MACHINE</text>')
     x0, x1, y = 160, 1120, 150
     step = (x1 - x0) / (len(STEPS) - 1)
     out.append(f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{t["line"]}" stroke-width="2" '
@@ -140,13 +139,6 @@ def strip(theme_name: str) -> str:
         for j, line in enumerate(caption):
             out.append(f'<text x="{x:.1f}" y="{y + 112 + j * 24}" text-anchor="middle" font-family="{FONT}" '
                        f'font-size="20" fill="{t["muted"]}">{escape(line)}</text>')
-    # The home organization runs under every step: one standard and the shared tools.
-    by = 368
-    out.append(f'<rect x="{x0 - 70}" y="{by - 30}" width="{x1 - x0 + 140}" height="52" rx="26" '
-               f'fill="{t["glow"]}" opacity="0.8"/>')
-    out.append(mark(t, x0 - 52, by - 26, 44))
-    out.append(f'<text x="{w / 2}" y="{by + 4}" text-anchor="middle" font-family="{FONT}" font-size="21" '
-               f'fill="{t["text"]}">Kokeb Labs: one engineering standard and shared tools under every step</text>')
     out.append("</svg>")
     return "".join(out) + "\n"
 
@@ -156,7 +148,7 @@ def files() -> dict[str, str]:
     for theme in THEMES:
         suffix = "" if theme == "light" else ".dark"
         result[f"banner{suffix}.svg"] = banner(theme)
-        result[f"chip-to-robot{suffix}.svg"] = strip(theme)
+        result[f"whole-machine{suffix}.svg"] = strip(theme)
     return result
 
 
